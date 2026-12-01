@@ -19,3 +19,25 @@ def test_search_returns_results():
     assert "theabbie" in sites[1]["url"]
     assert sites[2]["name"] == "Twitter"
     assert "theabbie" in sites[2]["url"]
+
+
+def test_search_filters_by_site_case_insensitive():
+    """Optional `site` narrows results to a single configured site."""
+    response = client.get("/search?username=theabbie&site=github")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["username"] == "theabbie"
+    assert [entry["name"] for entry in data["sites"]] == ["GitHub"]
+    assert "theabbie" in data["sites"][0]["url"]
+
+
+def test_search_unknown_site_returns_404():
+    """Unknown site names are rejected instead of yielding an empty list."""
+    response = client.get("/search?username=theabbie&site=Myspace")
+    assert response.status_code == 404
+
+
+def test_search_blank_username_returns_422():
+    """Whitespace-only usernames are rejected before building URLs."""
+    response = client.get("/search?username=%20%20")
+    assert response.status_code == 422

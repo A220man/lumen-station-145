@@ -5,7 +5,7 @@
     {
       "id": "core-api-and-ui",
       "title": "Core API and UI skeleton",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "FastAPI /search endpoint returns results for given username",
         "React UI can query API and display results",
@@ -14,6 +14,22 @@
       "implementation": [
         "app/main.py",
         "ui/index.html"
+      ],
+      "tests": [
+        "tests/test_api.py"
+      ]
+    },
+    {
+      "id": "search-site-filter",
+      "title": "Optional site filter and input validation on /search",
+      "status": "in_progress",
+      "acceptance": [
+        "GET /search?site=<name> returns only that configured site (case-insensitive)",
+        "Unknown site name returns 404 instead of an empty list",
+        "Whitespace-only username returns 422"
+      ],
+      "implementation": [
+        "app/main.py"
       ],
       "tests": [
         "tests/test_api.py"

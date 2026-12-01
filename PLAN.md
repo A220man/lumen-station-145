@@ -10,7 +10,7 @@ core-api-and-ui
 
 ### core-api-and-ui — Core API and UI skeleton
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - FastAPI /search endpoint returns results for given username
@@ -18,6 +18,19 @@ Acceptance:
 - Install instructions and tests exist
 
 Implementation: `app/main.py`, `ui/index.html`
+
+Tests: `tests/test_api.py`
+
+### search-site-filter — Optional site filter and input validation on /search
+
+Status: in_progress
+
+Acceptance:
+- GET /search?site=<name> returns only that configured site (case-insensitive)
+- Unknown site name returns 404 instead of an empty list
+- Whitespace-only username returns 422
+
+Implementation: `app/main.py`
 
 Tests: `tests/test_api.py`
 
