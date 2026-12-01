@@ -1,3 +1,5 @@
+from typing import Optional
+
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
@@ -18,16 +20,33 @@ def load_sites():
         return json.load(f)
 
 @app.get("/search")
-async def search(username: str = Query(..., description="Username to search for")):
+async def search(
+    username: str = Query(..., description="Username to search for"),
+    site: Optional[str] = Query(
+        None, description="Optional site name filter (case-insensitive)"
+    ),
+):
     """
     Search for a username across configured sites.
     Returns a list of site entries with placeholder replaced.
+
+    When ``site`` is given, only the matching configured site is returned.
+    An unknown site name yields 404 instead of an empty result list.
     """
+    if not username.strip():
+        raise HTTPException(status_code=422, detail="username must not be blank")
+
     sites = load_sites()
+    if site is not None:
+        wanted = site.strip().lower()
+        sites = [entry for entry in sites if entry["name"].lower() == wanted]
+        if not sites:
+            raise HTTPException(status_code=404, detail=f"unknown site: {site}")
+
     results = []
-    for site in sites:
-        url = site["url"].replace("{}", username)
-        results.append({"name": site["name"], "url": url})
+    for entry in sites:
+        url = entry["url"].replace("{}", username)
+        results.append({"name": entry["name"], "url": url})
     return {"username": username, "sites": results}
 
 @app.get("/", response_class=HTMLResponse)

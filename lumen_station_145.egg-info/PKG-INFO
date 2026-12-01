@@ -1,0 +1,10 @@
+Metadata-Version: 2.4
+Name: lumen-station-145
+Version: 1.3.0
+Summary: Hunt down social media accounts by username across social networks
+Author-email: Ryan Vo <ryandtvo@gmail.com>
+Requires-Python: >=3.9
+Requires-Dist: fastapi>=0.104.0
+Requires-Dist: uvicorn[standard]>=0.24.0
+Requires-Dist: requests>=2.31.0
+Requires-Dist: python-multipart>=0.0.11

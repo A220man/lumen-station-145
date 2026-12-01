@@ -1,8 +1,22 @@
 # Changelog
 
-## 1.3.0 — work-in-progress checkpoint
+## 1.4.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.3.1 — search site filter (work in progress)
+
+Added to `GET /search`:
+- optional `site` query parameter (case-insensitive) that narrows results to one configured site
+- unknown site name now returns 404 instead of an empty list
+- whitespace-only `username` now returns 422
+
+Tests: `tests/test_api.py` (4 passing).
+
+## 1.3.0 — core API and UI skeleton
+
+- FastAPI `/search` endpoint returns results for given username
+- Static UI can query API and display results
 
 ## 1.2.0 — work-in-progress checkpoint
 
@@ -15,10 +29,3 @@ Partial code published for continued development. Known issues: STATUS.md.
 ## 1.0.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
-
-
-## 1.2.0 — work-in-progress checkpoint (UI repair)
-
-Fixed `ui/index.html`: file contained literal `\n` escapes and a `getElement2Element`
-typo, so the page rendered raw text and never queried the API. Rewrote with real
-newlines, corrected the DOM lookup, and switched to safe DOM construction.
