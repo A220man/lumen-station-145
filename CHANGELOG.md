@@ -1,10 +1,14 @@
 # Changelog
 
-## 1.4.0 — work-in-progress checkpoint
+## 1.5.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
 
-## 1.3.1 — search site filter (work in progress)
+## 1.4.0 — search-site-filter complete
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.3.1 — search site filter
 
 Added to `GET /search`:
 - optional `site` query parameter (case-insensitive) that narrows results to one configured site
