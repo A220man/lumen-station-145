@@ -3,7 +3,7 @@
 > Work in progress. This checkpoint may be incomplete or fail tests. See PLAN.md and STATUS.md before use.
 
 
-Current version: `1.4.0`.
+Current version: `1.5.0`.
 
 Implemented so far:
 - FastAPI `/search` endpoint returns candidate profile URLs for a username

@@ -41,3 +41,14 @@ def test_search_blank_username_returns_422():
     """Whitespace-only usernames are rejected before building URLs."""
     response = client.get("/search?username=%20%20")
     assert response.status_code == 422
+
+
+def test_search_trims_username_whitespace():
+    """Surrounding whitespace is stripped before echoing and URL substitution."""
+    response = client.get("/search?username=%20theabbie%20")
+    assert response.status_code == 200
+    data = response.json()
+    assert data["username"] == "theabbie"
+    for entry in data["sites"]:
+        assert " theabbie " not in entry["url"]
+        assert "theabbie" in entry["url"]

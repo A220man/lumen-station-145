@@ -33,7 +33,8 @@ async def search(
     When ``site`` is given, only the matching configured site is returned.
     An unknown site name yields 404 instead of an empty result list.
     """
-    if not username.strip():
+    username = username.strip()
+    if not username:
         raise HTTPException(status_code=422, detail="username must not be blank")
 
     sites = load_sites()
