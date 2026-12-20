@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-core-api-and-ui
+search-site-filter
 
 ## Roadmap
 
@@ -23,7 +23,7 @@ Tests: `tests/test_api.py`
 
 ### search-site-filter — Optional site filter and input validation on /search
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - GET /search?site=<name> returns only that configured site (case-insensitive)

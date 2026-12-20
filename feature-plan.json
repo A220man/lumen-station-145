@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "core-api-and-ui",
+  "current_feature": "search-site-filter",
   "features": [
     {
       "id": "core-api-and-ui",
@@ -22,7 +22,7 @@
     {
       "id": "search-site-filter",
       "title": "Optional site filter and input validation on /search",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "GET /search?site=<name> returns only that configured site (case-insensitive)",
         "Unknown site name returns 404 instead of an empty list",
