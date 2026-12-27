@@ -52,3 +52,19 @@ def test_search_trims_username_whitespace():
     for entry in data["sites"]:
         assert " theabbie " not in entry["url"]
         assert "theabbie" in entry["url"]
+
+def test_search_empty_site_returns_all():
+    """Empty or whitespace-only site name treats filter as omitted, returning all sites."""
+    response = client.get('/search?username=theabbie&site=')
+    assert response.status_code == 200
+    data = response.json()
+    assert data['username'] == 'theabbie'
+    assert len(data['sites']) == 3
+
+def test_search_whitespace_site_returns_all():
+    """Whitespace-only site name treats filter as omitted, returning all sites."""
+    response = client.get('/search?username=theabbie&site=%20%20')
+    assert response.status_code == 200
+    data = response.json()
+    assert data['username'] == 'theabbie'
+    assert len(data['sites']) == 3
