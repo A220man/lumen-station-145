@@ -40,9 +40,13 @@ async def search(
     sites = load_sites()
     if site is not None:
         wanted = site.strip().lower()
-        sites = [entry for entry in sites if entry["name"].lower() == wanted]
-        if not sites:
-            raise HTTPException(status_code=404, detail=f"unknown site: {site}")
+        if not wanted:
+            # whitespace-only or empty site name: treat as no filter
+            pass
+        else:
+            sites = [entry for entry in sites if entry["name"].lower() == wanted]
+            if not sites:
+                raise HTTPException(status_code=404, detail=f"unknown site: {site}")
 
     results = []
     for entry in sites:
